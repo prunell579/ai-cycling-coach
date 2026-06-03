@@ -1,0 +1,49 @@
+Project idea: 
+
+- A webapp that hosts a personal AI-agent acting as a coach. It makes sense for amateur cyclists who want to structure their weeks. 
+- Minimal suggested equipment is a HR sensor. PM is encouraged.
+
+
+Project starting point:
+
+- My rider profile and goals are stored somewhere in the project. 
+- I already have a semi-automatic workflow relying on training data.
+	- I fetch my training week data from intervals.icu. It contains the workouts and all the associated info to them: speed, D+, power, HR, cadence, rpe, feedback, ride description, load, time in zones; more than enough data for any
+	 real coach to work with.
+	- The week gets assessed with the coach, I can ask Qs if required.
+	- In function of - mainly - my season goals, rider profile and availability the next week gets planned out by the coach. 
+
+TODOs: I need to find a space in intervals.icu where i can plug in feedback. 
+
+Requirements: 
+	- The agent is able to generate weekly plans, and be able to plan at season-level
+	- In order for the agent to be able to generate appropiate weekly structures, it should consider what the athlete has done on the past few weeks - therefore some kind of memory is required.
+	- The agent can adapt to the user's availablity, desires, just like a regular coach. Example:
+		- hey in a week i'm going on a cycling trip to Calpe. I'll just ride for fun! 
+
+
+Nice to-haves: 
+	- fetch rider profile from intervals.icu (ftp, age, weight, size, max hr)
+	- push planned sessions to intervals.icu
+
+
+
+Open questions: 
+
+- The AI intelligence is essential for this app to work. How is this implemented? 
+	- in my prototype, I take my weekly reports and i manually feed that into GPT. Then  GPT agent is able to generate a weekly structure with its context.
+
+- I can make requests to intervals.icu through an api key. How should this be exposed to users?
+
+- How do I assess the coach's performance? I have used the proto on myself for a while and it works fine.
+
+- I've never launched a product before. We'll need to ensure that the ABCs of privacy are being met. 
+
+
+MVP:
+	- webapp with a landing page that allows to login through Google
+	- successfully configure a user's season
+	- communication space with coach: through a chat window. 
+	- export week's trainings in a given format
+
+ 'normally' configured to lay out the following week using Joe Friel's methods. 
