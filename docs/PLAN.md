@@ -195,6 +195,11 @@ ai-coach-app/
 
 8. **Verify**: `POST /api/sync` returns structured weekly summary
 
+> **Known issue (2026-06-08):** TSS (training_load), CTL/ATL/TSB are returning
+> zero. The `training_load` field may not be named exactly `training_load` in the
+> API response, or it may live under a different key per activity type. Need to
+> inspect the raw Intervals.ICU activity JSON and map the correct field(s).
+
 ### Phase 3 — AI Coaching Engine
 
 9. **System prompt** (`prompts/system.txt`)
