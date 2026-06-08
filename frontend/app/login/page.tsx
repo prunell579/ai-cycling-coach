@@ -17,7 +17,9 @@ export default function LoginPage() {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/health`,
+        `${
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+        }/api/auth/verify`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -28,7 +30,7 @@ export default function LoginPage() {
       setToken(token);
       router.push("/dashboard");
     } catch {
-      setError("Invalid API token. Check your .env file.");
+      setError("Invalid token. Check API_TOKEN in backend/.env");
     } finally {
       setLoading(false);
     }
@@ -41,7 +43,8 @@ export default function LoginPage() {
           Sign in
         </h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          Enter your API token to continue.
+          Enter the app API token from <code>backend/.env</code> (default:{" "}
+          <code>dev-token-123</code>).
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
