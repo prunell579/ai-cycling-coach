@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ai-coach-app
+backend/data/
+backend/.venv/

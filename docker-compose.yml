@@ -1,0 +1,16 @@
+# For production-like local development with PostgreSQL.
+# Requires Docker Desktop. For now, SQLite is used automatically.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ai_coach
+      POSTGRES_USER: coach
+      POSTGRES_PASSWORD: coach
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
